@@ -1,15 +1,5 @@
-import "./style.css"
-
-// --- Config: game rules, never change during play ---
-const BASE = {
-  basePointsPerClick: 1
-}
-
-const FOCUS = {
-  basePrice: 10,
-  priceGrowth: 1.5,
-  ppcPerLevel: 1,
-} as const
+import './style.css'
+import { CLICK, FOCUS } from './game/config.ts'
 
 // --- State: everything the game knows ---
 type GameState = {
@@ -25,7 +15,7 @@ const state: GameState = {
 // --- Derived values: calculated from state + config ---
 
 function getPointsPerClick(state: GameState): number {
-  return BASE.basePointsPerClick + state.focusLevel * FOCUS.ppcPerLevel
+  return CLICK.basePointsPerClick + state.focusLevel * FOCUS.ppcPerLevel
 }
 
 function getFocusPrice(level: number): number {
