@@ -1,16 +1,8 @@
 import './style.css'
 import { CLICK, FOCUS } from './game/config.ts'
+import { createInitialState, type GameState } from './game/state.ts'
 
-// --- State: everything the game knows ---
-type GameState = {
-  evolutionPoints: number
-  focusLevel: number
-}
-
-const state: GameState = {
-  evolutionPoints: 0,
-  focusLevel: 0,
-}
+const state = createInitialState()
 
 // --- Derived values: calculated from state + config ---
 
