@@ -1,18 +1,8 @@
 import './style.css'
-import { CLICK, FOCUS } from './game/config.ts'
-import { createInitialState, type GameState } from './game/state.ts'
+import { createInitialState } from './game/state.ts'
+import { getFocusPrice, getPointsPerClick } from './game/derived.ts'
 
 const state = createInitialState()
-
-// --- Derived values: calculated from state + config ---
-
-function getPointsPerClick(state: GameState): number {
-  return CLICK.basePointsPerClick + state.focusLevel * FOCUS.ppcPerLevel
-}
-
-function getFocusPrice(level: number): number {
-  return Math.floor(FOCUS.basePrice * FOCUS.priceGrowth ** level)
-}
 
 // --- UI: build the page and find its elements ---
 const app = document.querySelector<HTMLDivElement>('#app')!
