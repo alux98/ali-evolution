@@ -1,4 +1,4 @@
-// --- UI: build the page and find its elements ---
+// --- UI: build and shows the page ---
 
 import { getFocusPrice, getPointsPerClick } from '../game/derived.ts'
 import type { GameState } from '../game/state.ts'
@@ -30,7 +30,7 @@ export function createUI() {
 export type UI = ReturnType<typeof createUI>
 
 export function render(ui: UI, state: GameState): void {
-  const focusPrice = getFocusPrice(state.focusLevel);
+  const focusPrice = getFocusPrice(state.focusLevel)
 
   ui.pointsEl.textContent = String(state.evolutionPoints)
   ui.ppcEl.textContent = String(getPointsPerClick(state))

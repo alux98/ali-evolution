@@ -1,7 +1,7 @@
 // --- Derived values: calculated from state + config ---
 
-import { CLICK, FOCUS } from "./config"
-import type { GameState } from "./state"
+import { CLICK, FOCUS } from './config.ts'
+import type { GameState } from './state.ts'
 
 export function getPointsPerClick(state: GameState): number {
   return CLICK.basePointsPerClick + state.focusLevel * FOCUS.ppcPerLevel
