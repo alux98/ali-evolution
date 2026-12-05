@@ -1,6 +1,7 @@
 import './style.css'
 import { createInitialState } from './game/state.ts'
 import { getFocusPrice, getPointsPerClick } from './game/derived.ts'
+import { buyFocus, click } from './game/actions.ts'
 
 const state = createInitialState()
 
@@ -36,16 +37,12 @@ function render(): void {
 
 // --- Input: respond to the player ---
 thresholdBtn.addEventListener('click', () => {
-  state.evolutionPoints += getPointsPerClick(state)
+  click(state)
   render()
 })
 
 focusBtn.addEventListener('click', () => {
-  const price = getFocusPrice(state.focusLevel)
-  if (state.evolutionPoints >= price) {
-    state.evolutionPoints -= price
-    state.focusLevel += 1
-  }
+  buyFocus(state)
   render()
 })
 
